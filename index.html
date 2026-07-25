@@ -3,75 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поиск отелей</title>
+    <title>Бронирование жилья</title>
     <style>
         body { 
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            margin: 0; padding: 0; background-color: #f0f4f8; 
-            display: flex; flex-direction: column; align-items: center; 
-            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            height: 100vh; background-color: #f8fafc; margin: 0; text-align: center; color: #1e293b; 
         }
-        .header {
-            background-color: #ffffff;
-            width: 100%;
-            padding: 20px 0;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
+        .card {
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            max-width: 400px; width: 90%;
         }
-        .header h1 {
-            margin: 0; color: #1e293b; font-size: 24px;
-        }
-        .container {
-            width: 100%;
-            max-width: 900px;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-        .widget-wrapper {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            margin-bottom: 40px;
-        }
-        .instructions {
-            text-align: center;
-            color: #64748b;
+        .city-name { font-size: 24px; font-weight: bold; margin-bottom: 12px; color: #0f172a; }
+        .subtitle { font-size: 16px; color: #64748b; margin-bottom: 30px; line-height: 1.5; }
+        .btn { 
+            background-color: #facc15; color: #000; padding: 16px 24px; 
+            text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 18px; 
+            display: block; transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
             margin-bottom: 20px;
-            font-size: 16px;
         }
+        .btn:hover { background-color: #eab308; }
+        .disclaimer { font-size: 11px; color: #94a3b8; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Подбор идеального жилья</h1>
-    </div>
-
-    <div class="container">
-        <div class="instructions" id="instructions">
-            Заполните форму ниже для поиска доступных вариантов.
+    <div class="card">
+        <div class="city-name" id="title">Поиск отелей</div>
+        <div class="subtitle" id="subtitle">
+            Нажмите на кнопку ниже, чтобы перейти на официальный сайт бронирования. 
+            <br><br><b>Не забудьте ввести свой город и количество гостей!</b>
         </div>
         
-        <div class="widget-wrapper">
-            <!-- Официальный виджет Travelpayouts -->
-            <!-- Замените 'ВАШ_МАРКЕР' на ваш партнерский маркер (например, 74085) -->
-            <script charset="utf-8" src="//www.travelpayouts.com/widgets/e3a8fa6a836da8b90ed9d2d090df46a7.js?v=2186"></script>
-        </div>
+        <!-- Твоя готовая партнерская ссылка на Яндекс -->
+        <a href="https://yandex.tpx.lt/oURZOS8i?erid=2VtzqwUr4BU" class="btn" id="redirect-btn">Перейти к бронированию ➔</a>
+        
+        <!-- Обязательная маркировка по закону -->
+        <div class="disclaimer">Реклама. ООО «Яндекс Вертикали». ИНН 7736207543</div>
     </div>
 
     <script>
-        // Небольшой скрипт, чтобы показать пользователю, что мы помним его выбор
         const urlParams = new URLSearchParams(window.location.search);
         const city = urlParams.get('city');
         const adults = urlParams.get('adults');
         
         if (city) {
-            let msg = `Введите город <b>${city}</b> в форму ниже.`;
+            let titleText = `Направление: ${city}`;
             if (adults) {
-                msg += ` Не забудьте указать количество гостей: <b>${adults}</b>.`;
+                titleText += ` (Гостей: ${adults})`;
             }
-            document.getElementById('instructions').innerHTML = msg;
+            document.getElementById('title').innerText = titleText;
         }
     </script>
 </body>
