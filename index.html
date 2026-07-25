@@ -3,55 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Подбор жилья</title>
+    <title>Поиск отелей</title>
     <style>
         body { 
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            height: 100vh; background-color: #f8fafc; margin: 0; text-align: center; color: #1e293b; 
+            margin: 0; padding: 0; background-color: #f0f4f8; 
+            display: flex; flex-direction: column; align-items: center; 
+            min-height: 100vh;
         }
-        .card {
-            background: white; padding: 40px; border-radius: 20px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            max-width: 400px; width: 90%;
+        .header {
+            background-color: #ffffff;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
         }
-        .city-name { font-size: 26px; font-weight: bold; margin-bottom: 12px; color: #0f172a; }
-        .subtitle { font-size: 16px; color: #64748b; margin-bottom: 30px; line-height: 1.5; }
-        .btn { 
-            background-color: #2563eb; color: white; padding: 16px 24px; 
-            text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 16px; 
-            display: block; transition: background 0.2s;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        .header h1 {
+            margin: 0; color: #1e293b; font-size: 24px;
         }
-        .btn:hover { background-color: #1d4ed8; }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        .widget-wrapper {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+        }
+        .instructions {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <div class="city-name" id="title">Загрузка...</div>
-        <div class="subtitle" id="subtitle">Подготавливаем для вас лучшие варианты жилья</div>
-        <a href="#" class="btn" id="redirect-btn">Открыть варианты ➔</a>
+    <div class="header">
+        <h1>Подбор идеального жилья</h1>
+    </div>
+
+    <div class="container">
+        <div class="instructions" id="instructions">
+            Заполните форму ниже для поиска доступных вариантов.
+        </div>
+        
+        <div class="widget-wrapper">
+            <!-- Официальный виджет Travelpayouts -->
+            <!-- Замените 'ВАШ_МАРКЕР' на ваш партнерский маркер (например, 74085) -->
+            <script charset="utf-8" src="//www.travelpayouts.com/widgets/e3a8fa6a836da8b90ed9d2d090df46a7.js?v=2186"></script>
+        </div>
     </div>
 
     <script>
+        // Небольшой скрипт, чтобы показать пользователю, что мы помним его выбор
         const urlParams = new URLSearchParams(window.location.search);
-        const city = urlParams.get('city') || 'выбранном городе';
-        const link = urlParams.get('link');
+        const city = urlParams.get('city');
         const adults = urlParams.get('adults');
-
-        document.getElementById('title').innerText = `Город: ${city}`;
         
-        let subText = "Параметры успешно получены.";
-        if(adults) {
-            subText = `Гостей: ${adults}. Нажмите кнопку ниже для безопасного перехода к результатам поиска.`;
-        }
-        document.getElementById('subtitle').innerText = subText;
-
-        if (link) {
-            document.getElementById('redirect-btn').href = decodeURIComponent(link);
-        } else {
-            document.getElementById('redirect-btn').style.display = 'none';
-            document.getElementById('subtitle').innerText = 'Ошибка: ссылка не найдена.';
+        if (city) {
+            let msg = `Введите город <b>${city}</b> в форму ниже.`;
+            if (adults) {
+                msg += ` Не забудьте указать количество гостей: <b>${adults}</b>.`;
+            }
+            document.getElementById('instructions').innerHTML = msg;
         }
     </script>
 </body>
